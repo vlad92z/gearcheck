@@ -1,0 +1,14 @@
+# Cloudflare Workers/Pages configuration
+name = "gearcheck"
+compatibility_date = "2024-12-01"
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "gearcheck-db"
+database_id = "YOUR_DATABASE_ID"  # Replace with your actual D1 database ID
+
+# For local development, you can create a local D1 database:
+# wrangler d1 create gearcheck-db
+# Then apply migrations:
+# wrangler d1 execute gearcheck-db --local --file=./drizzle/migrations/0000_initial.sql
