@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDB } from '@/lib/db/client';
 import { guitars } from '@/drizzle/schema';
 import { eq } from 'drizzle-orm';
+import { getEnv } from '@/lib/edge-runtime';
 
 export const runtime = 'edge';
 
@@ -11,16 +12,9 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    // @ts-expect-error - Cloudflare env is available in the edge runtime
-    const db = getDB(request.env?.DB);
+    const env = getEnv(request);
+    const db = getDB(env?.DB);
     
-    if (!db) {
-      return NextResponse.json(
-        { error: 'Database not configured' },
-        { status: 500 }
-      );
-    }
-
     const guitar = await db
       .select()
       .from(guitars)

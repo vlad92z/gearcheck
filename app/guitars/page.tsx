@@ -1,11 +1,10 @@
 import { GuitarCard } from '@/components/GuitarCard';
 
-// This will be replaced with actual D1 fetch in Cloudflare Pages
+// TODO: Replace with actual D1 fetch when deployed to Cloudflare Pages
+// Use getRequestContext() from @cloudflare/next-on-pages to access env.DB
 async function getGuitars() {
-  // In development, we'll return mock data
-  // In production on Cloudflare Pages, this would use getRequestContext() to access env.DB
-  
-  // Mock data for development
+  // Currently using mock data for development
+  // For production D1 integration, see CLOUDFLARE_SETUP.md
   return [
     {
       id: 1,

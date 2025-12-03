@@ -1,21 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDB } from '@/lib/db/client';
 import { guitars } from '@/drizzle/schema';
+import { getEnv } from '@/lib/edge-runtime';
 
 export const runtime = 'edge';
 
 export async function GET(request: NextRequest) {
   try {
-    // @ts-expect-error - Cloudflare env is available in the edge runtime
-    const db = getDB(request.env?.DB);
-    
-    if (!db) {
-      return NextResponse.json(
-        { error: 'Database not configured' },
-        { status: 500 }
-      );
-    }
-
+    const env = getEnv(request);
+    const db = getDB(env?.DB);
     const allGuitars = await db.select().from(guitars);
     
     return NextResponse.json({ guitars: allGuitars });
@@ -30,16 +23,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    // @ts-expect-error - Cloudflare env is available in the edge runtime
-    const db = getDB(request.env?.DB);
-    
-    if (!db) {
-      return NextResponse.json(
-        { error: 'Database not configured' },
-        { status: 500 }
-      );
-    }
-
+    const env = getEnv(request);
+    const db = getDB(env?.DB);
     const body = await request.json();
     
     const newGuitar = await db.insert(guitars).values(body).returning();
